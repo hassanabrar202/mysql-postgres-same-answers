@@ -14,7 +14,9 @@ This test copies made-up property records from MySQL 8.0 to PostgreSQL 17, prove
 | First three records by release date | empty dates first | empty dates last |
 | Second login with the same email in small letters | refused | accepted |
 
-No error appears for any of them. These are known differences, not bugs: MySQL's default text comparison ignores capitals and accents, and PostgreSQL's does not.
+The parcel row uses MySQL's older `utf8mb4_general_ci` collation. MySQL 8.0's default behaves like PostgreSQL there.
+
+No error appears for any of them. These are known differences, not bugs: MySQL's default text comparison ignores capitals and accents, and PostgreSQL's does not. PostgreSQL also puts empty values last when it sorts upwards.
 
 ## Run it
 
@@ -31,7 +33,7 @@ Every line in the table is an assertion in `check.mjs`. If a result changes, the
 
 ## The repair it tests
 
-A PostgreSQL collation that ignores capitals and accents on the columns people search by, `ilike` for the start of a name, spaces trimmed during the copy, and `nulls first` where the order matters. After it, all seven give MySQL's answer.
+A PostgreSQL collation that ignores capitals and accents on the columns people search by, `ilike` with `collate "C"` for the start of a name, spaces trimmed during the copy, and `nulls first` where the order matters. After it, all seven give MySQL's answer.
 
 ## What it does not cover
 
